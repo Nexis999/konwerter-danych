@@ -1,0 +1,38 @@
+name: Build Converter EXE
+
+on:
+  schedule:
+    - cron: '0 10 * * 1'   # a) automatycznie raz w tygodniu - poniedzialek o 10:00 UTC
+  push:
+    branches:
+      - master               # b) automatycznie po pushowaniu na mastera
+  workflow_dispatch:         # c) recznie przez usera
+
+jobs:
+  build:
+    runs-on: windows-latest  # domyslny serwer Windows (najnowszy dostepny)
+
+    defaults:
+      run:
+        shell: pwsh           # domyslny shell: PowerShell
+
+    steps:
+      - name: Checkout repozytorium
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalacja komponentow (installResources.ps1)
+        run: .\installResources.ps1
+
+      - name: Budowanie pliku .exe
+        run: pyinstaller --onefile converter.py
+
+      - name: Upload artefaktu (converter.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: converter-exe
+          path: dist/converter.exe

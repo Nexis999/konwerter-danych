@@ -1,0 +1,11 @@
+osoba:
+  imie: Anna
+  nazwisko: Kowalska
+  wiek: 22
+  studia:
+    kierunek: Informatyka
+    rok: 1
+  hobby:
+  - programowanie
+  - muzyka
+  - czytanie

@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<osoba>
+    <imie>Anna</imie>
+    <nazwisko>Kowalska</nazwisko>
+    <wiek>22</wiek>
+    <studia>
+        <kierunek>Informatyka</kierunek>
+        <rok>1</rok>
+    </studia>
+    <hobby>programowanie</hobby>
+    <hobby>muzyka</hobby>
+    <hobby>czytanie</hobby>
+</osoba>
